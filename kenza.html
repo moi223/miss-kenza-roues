@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — Miss Kenza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/roues.css">
+  <link rel="stylesheet" href="css/kenza.css">
+</head>
+<body class="kenza-dashboard">
+
+  <header class="dash-header">
+    <h1>👑 Tableau roue — Miss Kenza</h1>
+    <p class="dash-sub">Tu vois le tirage en direct. Lui n'a pas à t'envoyer de capture.</p>
+  </header>
+
+  <div class="setup-warn" id="setupWarn">
+    ⚠️ Firebase pas configuré. Copie <code>js/firebase-config.example.js</code> → <code>js/firebase-config.js</code> et mets <code>enabled: true</code>. Voir README.
+  </div>
+
+  <div class="dash-grid">
+    <section class="panel">
+      <h2>1 · Choisir la roue</h2>
+      <div class="wheel-picker">
+        <button type="button" class="pick-btn active" data-wheel="punitions">Punitions · 8€</button>
+        <button type="button" class="pick-btn" data-wheel="soumis">Du soumis · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="depouille">Dépouille · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="moneyslave">Moneyslave · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="moneyslave-hard">MS hard · 7€</button>
+      </div>
+
+      <h2>2 · Salon (room)</h2>
+      <div class="room-row">
+        <span class="room-code" id="roomCode">——</span>
+        <button type="button" class="small-btn" id="newRoomBtn">Nouveau salon</button>
+      </div>
+
+      <h2>3 · URL du site (GitHub Pages)</h2>
+      <input class="link-field" id="siteUrlInput" type="url" placeholder="https://ton-pseudo.github.io/miss-kenza-roues" autocomplete="off">
+      <button type="button" class="copy-btn" id="saveSiteBtn">Enregistrer l'URL</button>
+      <p class="hint" id="siteUrlHint">Firebase = sync live · GitHub Pages = lien + QR pour le tel (2 choses différentes).</p>
+
+      <h2>4 · Lien soumis</h2>
+      <input class="link-field" id="subLink" readonly placeholder="Enregistre d'abord l'URL GitHub Pages ↑">
+      <button type="button" class="copy-btn" id="copyBtn" disabled>Copier le lien</button>
+
+      <h2>5 · QR code</h2>
+      <div class="qr-warn hidden" id="qrWarn">QR indisponible — enregistre une URL <strong>https://</strong> (GitHub Pages).</div>
+      <div id="qrcode"></div>
+      <p class="hint">Il scanne → tourne sur son tel → tu vois ici.</p>
+    </section>
+
+    <section class="panel panel-live">
+      <h2>En direct</h2>
+      <div class="status-pill" id="statusPill">En attente</div>
+
+      <div class="live-actions">
+        <button type="button" class="arm-btn" id="armBtn">Autoriser 1 tour</button>
+        <button type="button" class="reset-btn" id="resetBtn">Reset salon</button>
+      </div>
+
+      <div class="result-live hidden" id="resultLive">
+        <div class="result-live-emoji" id="liveEmoji">🎡</div>
+        <div class="result-live-label" id="liveLabel">—</div>
+        <div class="result-live-time" id="liveTime">—</div>
+        <p class="result-live-hint" id="liveHint"></p>
+      </div>
+
+      <div class="spinning-indicator hidden" id="spinningBox">
+        <div class="spinner"></div>
+        <p>Il est en train de tourner…</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/site-config.js"></script>
+  <script src="js/wheels.js"></script>
+  <script>
+    let wheelId = "punitions";
+    let roomId = AppUtils.getParam("room") || RoomSync.generateRoomId();
+
+    const roomCodeEl = document.getElementById("roomCode");
+    const subLinkEl = document.getElementById("subLink");
+    const siteUrlInput = document.getElementById("siteUrlInput");
+    const copyBtn = document.getElementById("copyBtn");
+    const qrWarn = document.getElementById("qrWarn");
+    const setupWarn = document.getElementById("setupWarn");
+    const statusPill = document.getElementById("statusPill");
+    const resultLive = document.getElementById("resultLive");
+    const spinningBox = document.getElementById("spinningBox");
+
+    function refreshSiteUrlHint(url) {
+      const hint = document.getElementById("siteUrlHint");
+      if (url && location.hostname.endsWith("github.io")) {
+        hint.textContent = "URL GitHub Pages détectée automatiquement ✓";
+        hint.style.color = "#98ffd2";
+      } else if (url) {
+        hint.textContent = "URL enregistrée — lien + QR prêts.";
+        hint.style.color = "#98ffd2";
+      } else if (location.protocol === "file:") {
+        hint.textContent = "Firebase OK. Colle ton URL GitHub Pages ci-dessus (1×) — ou ouvre kenza.html depuis le site en ligne, pas en double-clic.";
+        hint.style.color = "#ffcc80";
+      } else {
+        hint.textContent = "Colle ton URL GitHub Pages puis Enregistrer — format https://pseudo.github.io/miss-kenza-roues";
+        hint.style.color = "#aaa";
+      }
+    }
+
+    siteUrlInput.value = AppUtils.bootstrapSiteUrl();
+    refreshSiteUrlHint(siteUrlInput.value);
+
+    function updateLinks() {
+      roomCodeEl.textContent = roomId;
+      const link = AppUtils.buildSubUrl(roomId, wheelId);
+      const hasLink = !!link;
+
+      subLinkEl.value = link;
+      copyBtn.disabled = !hasLink;
+
+      const box = document.getElementById("qrcode");
+      box.innerHTML = "";
+      qrWarn.classList.toggle("hidden", hasLink);
+
+      if (hasLink && window.QRCode) {
+        new QRCode(box, { text: link, width: 180, height: 180 });
+      }
+
+      if (hasLink && (location.protocol === "http:" || location.protocol === "https:")) {
+        history.replaceState(null, "", AppUtils.buildKenzaUrl(roomId));
+      }
+    }
+
+    document.getElementById("saveSiteBtn").addEventListener("click", () => {
+      const saved = AppUtils.saveSiteUrl(siteUrlInput.value);
+      if (saved) {
+        siteUrlInput.value = saved;
+        refreshSiteUrlHint(saved);
+        updateLinks();
+      } else {
+        const hint = document.getElementById("siteUrlHint");
+        hint.textContent = "URL invalide — format : https://ton-pseudo.github.io/miss-kenza-roues";
+        hint.style.color = "#ff8a80";
+      }
+    });
+
+    function setStatus(text, kind) {
+      statusPill.textContent = text;
+      statusPill.className = "status-pill " + (kind || "");
+    }
+
+    function showLiveResult(spin) {
+      if (!spin) {
+        resultLive.classList.add("hidden");
+        return;
+      }
+      resultLive.classList.remove("hidden");
+      document.getElementById("liveEmoji").textContent = spin.emoji || "🎡";
+      document.getElementById("liveLabel").textContent = spin.label;
+      document.getElementById("liveHint").textContent = spin.hint || "";
+      document.getElementById("liveTime").textContent = "Tiré à " + AppUtils.formatTime(spin.at);
+    }
+
+    function bindRoom() {
+      if (!RoomSync.init(roomId)) {
+        setupWarn.classList.remove("hidden");
+        document.getElementById("armBtn").disabled = true;
+        return;
+      }
+      setupWarn.classList.add("hidden");
+      RoomSync.onRoom(data => {
+        if (data.spinning) {
+          spinningBox.classList.remove("hidden");
+          setStatus("Il tourne…", "spinning");
+        } else {
+          spinningBox.classList.add("hidden");
+        }
+
+        if (data.status === "result" && data.lastSpin) {
+          showLiveResult(data.lastSpin);
+          setStatus("Résultat reçu", "done");
+        } else if (data.armed) {
+          setStatus("Autorisé — il peut tourner", "armed");
+          showLiveResult(null);
+        } else {
+          setStatus("En attente", "idle");
+        }
+      });
+      RoomSync.resetRoom(wheelId);
+    }
+
+    document.querySelectorAll(".pick-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        document.querySelectorAll(".pick-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        wheelId = btn.dataset.wheel;
+        updateLinks();
+        if (RoomSync.isReady()) await RoomSync.resetRoom(wheelId);
+      });
+    });
+
+    document.getElementById("newRoomBtn").addEventListener("click", () => {
+      roomId = RoomSync.generateRoomId();
+      updateLinks();
+      bindRoom();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      if (!subLinkEl.value) return;
+      navigator.clipboard.writeText(subLinkEl.value);
+      copyBtn.textContent = "Copié ✓";
+      setTimeout(() => { copyBtn.textContent = "Copier le lien"; }, 2000);
+    });
+
+    document.getElementById("armBtn").addEventListener("click", async () => {
+      if (!RoomSync.isReady()) return;
+      await RoomSync.arm(wheelId);
+      setStatus("Autorisé — il peut tourner", "armed");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", async () => {
+      if (!RoomSync.isReady()) return;
+      await RoomSync.resetRoom(wheelId);
+      showLiveResult(null);
+      setStatus("Salon reset", "idle");
+    });
+
+    updateLinks();
+    bindRoom();
+  </script>
+</body>
+</html>

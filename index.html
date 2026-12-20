@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roue — Miss Kenza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/roues.css">
+</head>
+<body class="theme-punitions">
+
+  <div class="sync-banner hidden" id="syncBanner"></div>
+
+  <main class="screen active" id="screen-main">
+    <section class="hero">
+      <h1 class="title-dynamic" id="pageTitle">Roue</h1>
+      <div class="wheel-zone">
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="wheel-wrap">
+          <svg class="wheel-svg" id="wheel-svg" viewBox="0 0 400 400"></svg>
+        </div>
+        <div class="price-badge" id="priceBadge">—</div>
+      </div>
+    </section>
+
+    <div class="cta-bar punitions" id="ctaBar">
+      <p class="wait-msg hidden" id="waitMsg">Attends que Madame autorise le tour…</p>
+      <button class="spin-btn" id="spinBtn" type="button">Tourner</button>
+    </div>
+
+    <section class="info" id="infoBlock">
+      <h2 id="infoTitle">La roue</h2>
+      <p id="infoText">Obéis. Tourne quand c'est autorisé.</p>
+    </section>
+  </main>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-label" id="resultLabel"></div>
+      <p class="result-hint" id="resultHint"></p>
+      <button class="result-close" id="resultClose" type="button">Compris</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/wheels.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const roomId = params.get("room");
+    const wheelId = params.get("roue") || params.get("wheel") || "punitions";
+    const subMode = params.get("mode") === "soumis" || !!roomId;
+    const config = WHEELS[wheelId] || WHEELS.punitions;
+
+    const svg = document.getElementById("wheel-svg");
+    const spinBtn = document.getElementById("spinBtn");
+    const waitMsg = document.getElementById("waitMsg");
+    const syncBanner = document.getElementById("syncBanner");
+    const overlay = document.getElementById("resultOverlay");
+    let rotation = 0;
+    let spinning = false;
+    const hasRoom = !!roomId;
+    const syncOk = hasRoom && RoomSync.init(roomId);
+    let armed = !hasRoom;
+
+    document.body.className = "theme-" + config.theme;
+    document.getElementById("ctaBar").className = "cta-bar " + config.accent;
+    document.getElementById("priceBadge").textContent = config.price;
+    document.getElementById("priceBadge").classList.toggle("soumis-price", config.accent === "soumis");
+    document.getElementById("priceBadge").classList.toggle("findom-price", config.accent === "findom");
+    document.querySelector(".result-close").classList.toggle("soumis", config.accent === "soumis");
+    document.querySelector(".result-close").classList.toggle("findom", config.accent === "findom");
+
+    const titleEl = document.getElementById("pageTitle");
+    titleEl.className = config.titleClass || "title-punitions";
+    if (config.title && config.title.includes("<br>")) {
+      titleEl.innerHTML = config.title;
+    } else {
+      titleEl.textContent = config.title || "Roue";
+    }
+
+    if (config.infoTitle) document.getElementById("infoTitle").textContent = config.infoTitle;
+    if (config.infoText) document.getElementById("infoText").textContent = config.infoText;
+
+    spinBtn.textContent = config.spinLabel;
+    WheelEngine.buildWheel(svg, config, "wheel-svg");
+
+    function showResult(seg) {
+      const emoji = seg.emoji || config.resultEmoji || "🎡";
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultEmoji").style.display = emoji ? "block" : "none";
+      document.getElementById("resultLabel").textContent = seg.resultLabel || seg.label;
+      document.getElementById("resultHint").textContent = seg.hint || "";
+      overlay.classList.add("show");
+    }
+
+    function updateArmedState(isArmed) {
+      armed = isArmed;
+      if (roomId && RoomSync.isReady()) {
+        spinBtn.disabled = !armed || spinning;
+        waitMsg.classList.toggle("hidden", armed || spinning);
+        syncBanner.textContent = armed ? "Madame a autorisé — tourne." : "Salon " + roomId + " · en attente de Madame…";
+        syncBanner.classList.remove("hidden");
+      } else if (roomId && !RoomSync.isReady()) {
+        syncBanner.textContent = "Sync indisponible — ouvre le lien envoyé par Madame.";
+        syncBanner.classList.add("warn");
+        syncBanner.classList.remove("hidden");
+        spinBtn.disabled = true;
+      } else {
+        spinBtn.disabled = spinning;
+      }
+    }
+
+    if (hasRoom && syncOk) {
+      RoomSync.onRoom(data => {
+        if (data.wheel && data.wheel !== wheelId) return;
+        updateArmedState(!!data.armed);
+        if (data.spinning) spinBtn.disabled = true;
+      });
+      updateArmedState(false);
+    } else if (hasRoom && !syncOk) {
+      syncBanner.textContent = "Sync indisponible — ouvre le lien envoyé par Madame.";
+      syncBanner.classList.add("warn");
+      syncBanner.classList.remove("hidden");
+      spinBtn.disabled = true;
+    } else {
+      updateArmedState(true);
+    }
+
+    async function spin() {
+      if (spinning) return;
+      if (roomId && RoomSync.isReady() && !armed) return;
+
+      spinning = true;
+      spinBtn.disabled = true;
+      waitMsg.classList.add("hidden");
+
+      if (roomId && RoomSync.isReady()) await RoomSync.setSpinning();
+
+      const result = WheelEngine.randomSpin(svg, rotation, config);
+      rotation = result.rotation;
+
+      setTimeout(async () => {
+        showResult(result.segment);
+        if (roomId && RoomSync.isReady()) {
+          const seg = { ...result.segment, emoji: result.segment.emoji || config.resultEmoji || "" };
+          await RoomSync.publishSpin(wheelId, seg, result.index);
+        }
+        spinning = false;
+        updateArmedState(false);
+      }, WheelEngine.spinDuration);
+    }
+
+    spinBtn.addEventListener("click", spin);
+    document.getElementById("resultClose").addEventListener("click", () => overlay.classList.remove("show"));
+    overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("show"); });
+  </script>
+</body>
+</html>
