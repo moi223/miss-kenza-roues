@@ -34,7 +34,6 @@ function findomSegment(value, index) {
 
 window.WHEELS = {
   "action-verite": {
-    price: "7,00 €",
     title: "Miss Kenza<br>Action ou vérité",
     titleClass: "title-findom",
     infoTitle: "Miss Kenza décide",
@@ -59,7 +58,6 @@ window.WHEELS = {
     spinLabel: "Action ou vérité"
   },
   punitions: {
-    price: "10,00 €",
     title: "Miss Kenza<br>Punitions",
     titleClass: "title-findom",
     infoTitle: "Roue des punitions Miss Kenza",
@@ -80,7 +78,6 @@ window.WHEELS = {
     spinLabel: "Tourner la roue"
   },
   findom: {
-    price: "10,00 €",
     title: "Miss Kenza<br>Dépouille",
     titleClass: "title-findom",
     infoTitle: "Roue de la dépouille Miss Kenza",
