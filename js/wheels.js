@@ -33,6 +33,31 @@ function findomSegment(value, index) {
 }
 
 window.WHEELS = {
+  "action-verite": {
+    price: "7,00 €",
+    title: "Action<br>ou vérité",
+    titleClass: "title-soumis",
+    infoTitle: "Action ou vérité",
+    infoText: "La roue choisit. Tu réponds, tu exécutes ou tu raques.",
+    segments: [
+      { label: "ACTION — photo à quatre pattes", color: "#ef6c86", hint: "Photo à quatre pattes. Net. Immédiat.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ta honte secrète", color: "#b39ddb", hint: "Une vraie confession. Pas de mensonge.", textMode: "radial", textColor: "#3a1f5a" },
+      { label: "ACTION — vocal de soumission", color: "#5c6bc0", hint: "Vocal soumis sur Snap. Tu obéis.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ce qui te fait bander", color: "#42a5f5", hint: "Dis exactement ce que tu caches.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — photo genre fuck de moi", color: "#ec407a", hint: "Photo exigeante. Tu prends le bon angle.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ton pire vice", color: "#ab47bc", hint: "Quel vice tu ne peux pas contrôler ?", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — ordre écrit", color: "#26a69a", hint: "Tu reçois un ordre écrit. Tu l'exécutes.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ta limite", color: "#7e57c2", hint: "Dis-moi jusqu'où tu peux aller.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — message à genoux", color: "#f06292", hint: "Tu écris à genoux. Capture la preuve.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — combien tu paierais", color: "#ff7043", hint: "Réponds sans faire le pingre.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — selfie soumis", color: "#8d6e63", hint: "Ton visage, ta posture, ton humiliation.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ce que tu veux subir", color: "#78909c", hint: "Nomme le fantasme que tu gardes secret.", textMode: "radial", textColor: "#fff" }
+    ],
+    showEmoji: false,
+    accent: "soumis",
+    theme: "soumis",
+    spinLabel: "Action ou vérité"
+  },
   punitions: {
     price: "8,00 €",
     title: "Roue des<br>Punitions",
@@ -54,7 +79,7 @@ window.WHEELS = {
     theme: "punitions",
     spinLabel: "Tourner la roue"
   },
-  depouille: {
+  findom: {
     price: "7,00 €",
     title: "Roue de la<br>dépouille",
     titleClass: "title-findom",
@@ -67,59 +92,6 @@ window.WHEELS = {
     spinLabel: "Tourner la roue",
     resultEmoji: "🎡"
   },
-  moneyslave: {
-    price: "7,00 €",
-    title: "Roue<br>moneyslave",
-    titleClass: "title-findom",
-    infoTitle: "Roue moneyslave",
-    infoText: "La roue décide combien tu te fais dépouiller. Exécution immédiate.",
-    segments: [5, 10, 15, 5, 10, 15, 5, 10, 15, 5, 10, 15].map(findomSegment),
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Tourner la roue",
-    resultEmoji: "💵"
-  },
-  "moneyslave-hard": {
-    price: "7,00 €",
-    title: "Roue moneyslave<br>hard",
-    titleClass: "title-findom",
-    infoTitle: "Roue moneyslave hard",
-    infoText: "Montants hauts. Pour les pigeons qui assument. Pas de pitié.",
-    segments: [50, 150, 100, 50, 100, 150, 100, 50, 150, 50, 100, 50].map(findomSegment),
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Tourner la roue",
-    resultEmoji: "💰"
-  },
-  soumis: {
-    price: "7,00 €",
-    title: "La roue Du Soumis",
-    titleClass: "title-soumis",
-    infoTitle: "La roue du soumis",
-    infoText: "14 cases. Ordres, snaps, cagnotte. Tu obéis au tirage.",
-    segments: [
-      { label: "1 photo fuck de moi", color: "#e53935", hint: "Photo qui te domine. Tu obéis.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre vocal sur snap", color: "#8e24aa", hint: "Vocal snap. Exécution immédiate.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre écrit sur snap", color: "#1a237e", hint: "Ordre écrit snap. Pas de ghost.", textMode: "radial", textColor: "#fff" },
-      { label: "Snap à 4 pattes chien", color: "#3949ab", hint: "À quatre pattes. Maintenant.", textMode: "radial", textColor: "#fff" },
-      { label: "15 € dans ma cagnotte", color: "#43a047", hint: "15€ cagnotte. Merci Madame.", textMode: "radial", textColor: "#fff" },
-      { label: "5 € dans ma cagnotte", color: "#fb8c00", hint: "5€ cagnotte. Tu paies.", textMode: "radial", textColor: "#fff" },
-      { label: "Assume ta taxe du soumis", color: "#d32f2f", hint: "Taxe du soumis. Sans négocier.", textMode: "radial", textColor: "#fff" },
-      { label: "1 photo fuck de moi", color: "#ec407a", hint: "Photo. Tu supplies.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre vocal sur snap", color: "#7b1fa2", hint: "Vocal snap.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre écrit sur snap", color: "#283593", hint: "Ordre écrit snap.", textMode: "radial", textColor: "#fff" },
-      { label: "Snap à 4 pattes chien", color: "#5c6bc0", hint: "Quatre pattes. Chien.", textMode: "radial", textColor: "#fff" },
-      { label: "15 € dans ma cagnotte", color: "#26a69a", hint: "15€ cagnotte.", textMode: "radial", textColor: "#fff" },
-      { label: "5 € dans ma cagnotte", color: "#66bb6a", hint: "5€ cagnotte.", textMode: "radial", textColor: "#fff" },
-      { label: "Assume ta taxe du soumis", color: "#ff9800", hint: "Taxe du soumis.", textMode: "radial", textColor: "#fff" }
-    ],
-    showEmoji: false,
-    accent: "soumis",
-    theme: "soumis",
-    spinLabel: "Je commande !"
-  }
 };
 
 window.WheelEngine = (function () {

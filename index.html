@@ -52,7 +52,7 @@
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
-    const wheelId = params.get("roue") || params.get("wheel") || "punitions";
+    const wheelId = params.get("roue") || params.get("wheel") || "action-verite";
     const subMode = params.get("mode") === "soumis" || !!roomId;
     const config = WHEELS[wheelId] || WHEELS.punitions;
 
