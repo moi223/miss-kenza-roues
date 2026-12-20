@@ -135,6 +135,7 @@ body.theme-findom {
 }
 
 .price-badge {
+  display: none;
   position: absolute;
   bottom: -18px;
   left: 50%;
