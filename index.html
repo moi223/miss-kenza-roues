@@ -47,7 +47,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js?v=10d5dac-findom"></script>
+  <script src="js/wheels.js?v=74bbe0f-findom-results"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
@@ -90,7 +90,24 @@
       document.getElementById("resultEmoji").textContent = emoji;
       document.getElementById("resultEmoji").style.display = emoji ? "block" : "none";
       document.getElementById("resultLabel").textContent = seg.resultLabel || seg.label;
-      document.getElementById("resultHint").textContent = seg.hint || "";
+      let hint = seg.hint || "";
+      if (wheelId === "findom") {
+        if (seg.resultLabel === "Don libre" || seg.label === "Don libre") {
+          hint = "Tu choisis ton montant toi-même. Prends celui que tu peux assumer, mais paie avant que je change d'avis.";
+        } else {
+          const amount = parseInt(String(seg.resultLabel || seg.label), 10);
+          const findomHints = {
+            5: "5 € en cagnotte. Petite somme, petite preuve : tu paies maintenant puis tu me remercies.",
+            10: "10 € en cagnotte. Tu te fais dépouiller proprement : paie, prends ta preuve et attends mon verdict.",
+            15: "15 € en cagnotte. Tu as osé tirer ce montant : paie vite, sans négocier, puis remercie-moi.",
+            20: "20 € en cagnotte. Tu commences à comprendre ton rôle : verse la somme maintenant et reste à disposition.",
+            50: "50 € en cagnotte. Je viens de te coûter cher : tu paies sans hésiter, puis tu attends mon prochain ordre.",
+            100: "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir : verse maintenant, prends la preuve et remercie-moi comme il faut."
+          };
+          hint = findomHints[amount] || hint;
+        }
+      }
+      document.getElementById("resultHint").textContent = hint;
       overlay.classList.add("show");
     }
 
