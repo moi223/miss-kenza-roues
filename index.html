@@ -21,7 +21,6 @@
         <div class="wheel-wrap">
           <svg class="wheel-svg" id="wheel-svg" viewBox="0 0 400 400"></svg>
         </div>
-        <div class="price-badge" id="priceBadge"></div>
       </div>
     </section>
 
@@ -48,7 +47,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js?v=78da5a2-noprice"></script>
+  <script src="js/wheels.js?v=5328e0f-nobadge"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
@@ -69,9 +68,6 @@
 
     document.body.className = "theme-" + config.theme;
     document.getElementById("ctaBar").className = "cta-bar " + config.accent;
-    document.getElementById("priceBadge").textContent = "";
-    document.getElementById("priceBadge").classList.toggle("soumis-price", config.accent === "soumis");
-    document.getElementById("priceBadge").classList.toggle("findom-price", config.accent === "findom");
     document.querySelector(".result-close").classList.toggle("soumis", config.accent === "soumis");
     document.querySelector(".result-close").classList.toggle("findom", config.accent === "findom");
 
