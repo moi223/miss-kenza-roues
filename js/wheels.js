@@ -21,19 +21,19 @@ function findomSegment(value, index) {
   let hint;
 
   if (isDon) {
-    hint = "Tu choisis ton montant toi-même. Prends celui que tu peux assumer, mais paie avant que je change d'avis.";
+    hint = "Tu choisis ton montant toi-même, sale tirelire chaude. Prends celui que tu peux assumer, paie maintenant et garde ton caleçon serré.";
   } else if (label === "5") {
-    hint = "5 € en cagnotte. Petite somme, petite preuve : tu paies maintenant puis tu me remercies.";
+    hint = "5 € en cagnotte. Petite somme, petite preuve : tu paies avec la queue dure, puis tu me remercies comme mon petit chien.";
   } else if (label === "10") {
-    hint = "10 € en cagnotte. Tu te fais dépouiller proprement : paie, prends ta preuve et attends mon verdict.";
+    hint = "10 € en cagnotte. Tu aimes sentir ton portefeuille se vider pendant que je te fais bander : paie vite et reste à genoux.";
   } else if (label === "15") {
-    hint = "15 € en cagnotte. Tu as osé tirer ce montant : paie vite, sans négocier, puis remercie-moi.";
+    hint = "15 € en cagnotte. Tu as osé tirer ce montant avec ta queue en feu : paie vite, sans négocier, puis remercie-moi bien.";
   } else if (label === "20") {
-    hint = "20 € en cagnotte. Tu commences à comprendre ton rôle : verse la somme maintenant et reste à disposition.";
+    hint = "20 € en cagnotte. Tu commences à comprendre ton rôle : verse pendant que je te fais attendre, puis reste à disposition.";
   } else if (label === "50") {
-    hint = "50 € en cagnotte. Je viens de te coûter cher : tu paies sans hésiter, puis tu attends mon prochain ordre.";
+    hint = "50 € en cagnotte. Je viens de te coûter cher et ta queue aime ça : tu paies sans hésiter, puis tu attends mon prochain ordre.";
   } else if (label === "100") {
-    hint = "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir : verse maintenant, prends la preuve et remercie-moi comme il faut.";
+    hint = "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir et ta queue vient de durcir : verse maintenant, prends ta preuve et remercie-moi comme il faut.";
   }
 
   return {

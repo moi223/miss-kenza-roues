@@ -47,7 +47,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js?v=74bbe0f-findom-results"></script>
+  <script src="js/wheels.js?v=sexfindom-v1"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
@@ -97,12 +97,12 @@
         } else {
           const amount = parseInt(String(seg.resultLabel || seg.label), 10);
           const findomHints = {
-            5: "5 € en cagnotte. Petite somme, petite preuve : tu paies maintenant puis tu me remercies.",
-            10: "10 € en cagnotte. Tu te fais dépouiller proprement : paie, prends ta preuve et attends mon verdict.",
-            15: "15 € en cagnotte. Tu as osé tirer ce montant : paie vite, sans négocier, puis remercie-moi.",
-            20: "20 € en cagnotte. Tu commences à comprendre ton rôle : verse la somme maintenant et reste à disposition.",
-            50: "50 € en cagnotte. Je viens de te coûter cher : tu paies sans hésiter, puis tu attends mon prochain ordre.",
-            100: "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir : verse maintenant, prends la preuve et remercie-moi comme il faut."
+            5: "5 € en cagnotte. Petite somme, petite preuve : tu paies avec la queue dure, puis tu me remercies comme mon petit chien.",
+            10: "10 € en cagnotte. Tu aimes sentir ton portefeuille se vider pendant que je te fais bander : paie vite et reste à genoux.",
+            15: "15 € en cagnotte. Tu as osé tirer ce montant avec ta queue en feu : paie vite, sans négocier, puis remercie-moi bien.",
+            20: "20 € en cagnotte. Tu commences à comprendre ton rôle : verse pendant que je te fais attendre, puis reste à disposition.",
+            50: "50 € en cagnotte. Je viens de te coûter cher et ta queue aime ça : tu paies sans hésiter, puis tu attends mon prochain ordre.",
+            100: "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir et ta queue vient de durcir : verse maintenant, prends ta preuve et remercie-moi comme il faut."
           };
           hint = findomHints[amount] || hint;
         }
