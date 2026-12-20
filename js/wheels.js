@@ -191,12 +191,6 @@ window.WheelEngine = (function () {
       }
     });
 
-    const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    hub.setAttribute("cx", CX);
-    hub.setAttribute("cy", CY);
-    hub.setAttribute("r", "14");
-    hub.setAttribute("fill", "#fff");
-    group.appendChild(hub);
     svgEl.appendChild(group);
   }
 
