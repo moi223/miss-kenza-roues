@@ -18,9 +18,23 @@ function findomSegment(value, index) {
   const isDon = value === "Don libre";
   const label = String(value);
   const resultLabel = isDon ? "Don libre" : label + " €";
-  const hint = isDon
-    ? "Tu choisis le montant — mais tu paies maintenant en cagnotte."
-    : resultLabel + " en cagnotte. Maintenant. Tu me remercies après.";
+  let hint;
+
+  if (isDon) {
+    hint = "Tu choisis ton montant toi-même. Prends celui que tu peux assumer, mais paie avant que je change d'avis.";
+  } else if (label === "5") {
+    hint = "5 € en cagnotte. Petite somme, petite preuve : tu paies maintenant puis tu me remercies.";
+  } else if (label === "10") {
+    hint = "10 € en cagnotte. Tu te fais dépouiller proprement : paie, prends ta preuve et attends mon verdict.";
+  } else if (label === "15") {
+    hint = "15 € en cagnotte. Tu as osé tirer ce montant : paie vite, sans négocier, puis remercie-moi.";
+  } else if (label === "20") {
+    hint = "20 € en cagnotte. Tu commences à comprendre ton rôle : verse la somme maintenant et reste à disposition.";
+  } else if (label === "50") {
+    hint = "50 € en cagnotte. Je viens de te coûter cher : tu paies sans hésiter, puis tu attends mon prochain ordre.";
+  } else if (label === "100") {
+    hint = "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir : verse maintenant, prends la preuve et remercie-moi comme il faut.";
+  }
 
   return {
     label,
