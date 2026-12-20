@@ -18,9 +18,9 @@ function findomSegment(value, index) {
   const isDon = value === "Don libre";
   const label = String(value);
   const resultLabel = isDon ? "Don libre" : label + " €";
-  const   hint = isDon
-  ? "Tu choisis le montant — mais tu paies maintenant en cagnotte."
-  : resultLabel + " en cagnotte. Maintenant. Tu me remercies après.";
+  const hint = isDon
+    ? "Tu choisis le montant — mais tu paies maintenant en cagnotte."
+    : resultLabel + " en cagnotte. Maintenant. Tu me remercies après.";
 
   return {
     label,
@@ -36,32 +36,32 @@ window.WHEELS = {
   "action-verite": {
     price: "7,00 €",
     title: "Miss Kenza<br>Action ou vérité",
-    titleClass: "title-soumis",
+    titleClass: "title-findom",
     infoTitle: "Miss Kenza décide",
-    infoText: "Action ou vérité. Une réponse, une preuve, zéro excuse. Tu fais ce que la roue choisit pour toi.",
+    infoText: "Une action ou une vérité. Zéro excuse.",
     segments: [
-      { label: "ACTION — queue serrée", color: "#ef6c86", hint: "À genoux, queue serrée dans le string. Photo nette, nom marqué.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ton secret honteux", color: "#b39ddb", hint: "Tu avoues ta honte exacte. Sans détour, sans mensonge.", textMode: "radial", textColor: "#3a1f5a" },
-      { label: "ACTION — vocal brutal", color: "#5c6bc0", hint: "Vocal sur Snap : je suis ton chien, tu me prends pour ta pute.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ce qui te durcit", color: "#42a5f5", hint: "Tu décris précisément ce que tu baves d'acheter.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — photo ouverte", color: "#ec407a", hint: "Queue ou cul visible, bouche ouverte, preuve envoyée maintenant.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ton vice réel", color: "#ab47bc", hint: "Tu avoues le vice qui te fait obéir, bander ou payer.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — queue en main", color: "#26a69a", hint: "À genoux, queue en main. Photo frontale, puis halte sur feu vert.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ton fantasme interdit", color: "#7e57c2", hint: "Tu exposes le fantasme que tu n'as jamais osé écrire.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — message nu", color: "#f06292", hint: "Nu, à genoux, tu écris « Miss Kenza » sur ton torse.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ton tribut", color: "#ff7043", hint: "Tu dis combien tu es prêt à sortir pour mériter mon attention.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — selfie excité", color: "#8d6e63", hint: "Ton visage excité, la queue visible, preuve immédiate.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ce que tu veux subir", color: "#78909c", hint: "Tu nommes la scène sale que tu veux subir jusqu'au bout.", textMode: "radial", textColor: "#fff" }
+      { label: "ACTION", color: "#ef6c86", hint: "À genoux, queue serrée dans le string. Photo nette.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#b39ddb", hint: "Tu avoues ta honte exacte. Sans détour.", textMode: "radial", textColor: "#3a1f5a" },
+      { label: "ACTION", color: "#5c6bc0", hint: "Vocal sur Snap : je suis ton chien, ta petite pute.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#42a5f5", hint: "Tu dis exactement ce qui te fait bander.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#ec407a", hint: "Queue ou cul visible, bouche ouverte, preuve immédiate.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#ab47bc", hint: "Tu avoues le vice qui te fait obéir.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#26a69a", hint: "À genoux, queue en main. Photo frontale.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#7e57c2", hint: "Tu exposes ton fantasme interdit.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#f06292", hint: "Nu, tu écris « Miss Kenza » sur ton torse.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#ff7043", hint: "Tu dis combien tu es prêt à sortir.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#8d6e63", hint: "Ton visage excité, preuve immédiate.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#78909c", hint: "Tu nommes la scène sale que tu veux subir.", textMode: "radial", textColor: "#fff" }
     ],
     showEmoji: false,
-    accent: "soumis",
-    theme: "soumis",
+    accent: "findom",
+    theme: "findom",
     spinLabel: "Action ou vérité"
   },
   punitions: {
     price: "10,00 €",
     title: "Miss Kenza<br>Punitions",
-    titleClass: "title-punitions",
+    titleClass: "title-findom",
     infoTitle: "Roue des punitions Miss Kenza",
     infoText: "Je lance. Tu encaisses. Pas de discussion, pas de négociation, preuve exigée.",
     segments: [
@@ -75,7 +75,7 @@ window.WHEELS = {
       { label: "OFFRANDE 10€", color: "#c8a2e0", emoji: "💶", hint: "10€ en cagnotte. Tu paies, tu prends ta photo, tu me remercies.", textMode: "arc", textColor: "#111" }
     ],
     showEmoji: true,
-    accent: "punitions",
+    accent: "findom",
     theme: "punitions",
     spinLabel: "Tourner la roue"
   },
