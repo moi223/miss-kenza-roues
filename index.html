@@ -145,10 +145,12 @@
       rotation = result.rotation;
 
       setTimeout(async () => {
-        showResult(result.segment);
+        const wonIndex = WheelEngine.winningIndex(result.rotation, config.segments.length);
+        const wonSegment = config.segments[wonIndex];
+        showResult(wonSegment);
         if (roomId && RoomSync.isReady()) {
-          const seg = { ...result.segment, emoji: result.segment.emoji || config.resultEmoji || "" };
-          await RoomSync.publishSpin(wheelId, seg, result.index);
+          const seg = { ...wonSegment, emoji: wonSegment.emoji || config.resultEmoji || "" };
+          await RoomSync.publishSpin(wheelId, seg, wonIndex);
         }
         spinning = false;
         updateArmedState(false);

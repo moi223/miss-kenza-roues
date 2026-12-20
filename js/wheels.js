@@ -206,15 +206,19 @@ window.WheelEngine = (function () {
   function winningIndex(angle, count) {
     const slice = 360 / count;
     const normalized = ((angle % 360) + 360) % 360;
-    return Math.round(normalized / slice) % count;
+    const pointerAngle = (360 - normalized) % 360;
+    return Math.floor(pointerAngle / slice) % count;
   }
 
   function spinToIndex(svgEl, currentRotation, index, count) {
     const slice = 360 / count;
     const extra = 5 + Math.floor(Math.random() * 4);
     const jitter = (Math.random() - 0.5) * (slice * 0.55);
-    const targetAngle = index * slice + jitter;
-    const rotation = currentRotation + extra * 360 + targetAngle - (currentRotation % 360);
+    const targetAngle = -(index * slice + slice / 2 + jitter);
+    const currentNormalized = ((currentRotation % 360) + 360) % 360;
+    const targetNormalized = ((targetAngle % 360) + 360) % 360;
+    const delta = (targetNormalized - currentNormalized + 360) % 360;
+    const rotation = currentRotation + extra * 360 + delta;
     svgEl.style.transform = `rotate(${rotation}deg)`;
     return rotation;
   }
