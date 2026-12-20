@@ -40,18 +40,18 @@ window.WHEELS = {
     infoTitle: "Action ou vérité",
     infoText: "La roue choisit. Tu réponds, tu exécutes ou tu raques.",
     segments: [
-      { label: "ACTION — photo à quatre pattes", color: "#ef6c86", hint: "Photo à quatre pattes. Net. Immédiat.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ta honte secrète", color: "#b39ddb", hint: "Une vraie confession. Pas de mensonge.", textMode: "radial", textColor: "#3a1f5a" },
-      { label: "ACTION — vocal de soumission", color: "#5c6bc0", hint: "Vocal soumis sur Snap. Tu obéis.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ce qui te fait bander", color: "#42a5f5", hint: "Dis exactement ce que tu caches.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — photo genre fuck de moi", color: "#ec407a", hint: "Photo exigeante. Tu prends le bon angle.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ton pire vice", color: "#ab47bc", hint: "Quel vice tu ne peux pas contrôler ?", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — ordre écrit", color: "#26a69a", hint: "Tu reçois un ordre écrit. Tu l'exécutes.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ta limite", color: "#7e57c2", hint: "Dis-moi jusqu'où tu peux aller.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — message à genoux", color: "#f06292", hint: "Tu écris à genoux. Capture la preuve.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — combien tu paierais", color: "#ff7043", hint: "Réponds sans faire le pingre.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION — selfie soumis", color: "#8d6e63", hint: "Ton visage, ta posture, ton humiliation.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ — ce que tu veux subir", color: "#78909c", hint: "Nomme le fantasme que tu gardes secret.", textMode: "radial", textColor: "#fff" }
+      { label: "ACTION — queue dans le string", color: "#ef6c86", hint: "Photo avec la queue bien serrée dans le string.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ta honte secrète", color: "#b39ddb", hint: "Une vraie confession coquine. Pas de mensonge.", textMode: "radial", textColor: "#3a1f5a" },
+      { label: "ACTION — vocal chaud", color: "#5c6bc0", hint: "Vocal sale, précis et soumis sur Snap.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ce qui te fait bander", color: "#42a5f5", hint: "Dis exactement ce que tu caches sous tes vêtements.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — photo fuck de moi", color: "#ec407a", hint: "Photo bouche ouverte, cul ou bite en évidence.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ton vice coquin", color: "#ab47bc", hint: "Quel vice mouille ou durcit le plus ?", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — queue en main", color: "#26a69a", hint: "À genoux, tu prends ta queue en main pour la photo.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ta limite mouillée", color: "#7e57c2", hint: "Dis-moi jusqu'où ton corps veut aller.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — message nu", color: "#f06292", hint: "À genoux, nu, tu écris mon nom sur ton torse.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — combien tu paierais", color: "#ff7043", hint: "Quel tribut sortirait maintenant de ton portefeuille ?", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION — selfie excité", color: "#8d6e63", hint: "Ton visage excité, ta posture, ta soumission.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ — ce que tu veux subir", color: "#78909c", hint: "Nomme le fantasme sale que tu gardes secret.", textMode: "radial", textColor: "#fff" }
     ],
     showEmoji: false,
     accent: "soumis",
@@ -59,7 +59,7 @@ window.WHEELS = {
     spinLabel: "Action ou vérité"
   },
   punitions: {
-    price: "8,00 €",
+    price: "10,00 €",
     title: "Roue des<br>Punitions",
     titleClass: "title-punitions",
     infoTitle: "Roue des punitions",
@@ -80,7 +80,7 @@ window.WHEELS = {
     spinLabel: "Tourner la roue"
   },
   findom: {
-    price: "7,00 €",
+    price: "10,00 €",
     title: "Roue de la<br>dépouille",
     titleClass: "title-findom",
     infoTitle: "Roue de la dépouille",
