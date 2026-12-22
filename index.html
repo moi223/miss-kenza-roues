@@ -47,11 +47,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js?v=roulette-kenza-v1"></script>
+  <script src="js/wheels.js?v=roulette-kenza-v2"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
-    const wheelId = params.get("roue") || params.get("wheel") || "action-verite";
+    const wheelId = params.get("roue") || params.get("wheel") || "roulette";
     const subMode = params.get("mode") === "soumis" || !!roomId;
     const config = WHEELS[wheelId] || WHEELS.punitions;
 
