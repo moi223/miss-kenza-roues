@@ -18,23 +18,9 @@ function findomSegment(value, index) {
   const isDon = value === "Don libre";
   const label = String(value);
   const resultLabel = isDon ? "Don libre" : label + " €";
-  let hint;
-
-  if (isDon) {
-    hint = "Tu choisis ton montant toi-même, sale tirelire chaude. Prends celui que tu peux assumer, paie maintenant et garde ton caleçon serré.";
-  } else if (label === "5") {
-    hint = "5 € en cagnotte. Petite somme, petite preuve : tu paies avec la queue dure, puis tu me remercies comme mon petit chien.";
-  } else if (label === "10") {
-    hint = "10 € en cagnotte. Tu aimes sentir ton portefeuille se vider pendant que je te fais bander : paie vite et reste à genoux.";
-  } else if (label === "15") {
-    hint = "15 € en cagnotte. Tu as osé tirer ce montant avec ta queue en feu : paie vite, sans négocier, puis remercie-moi bien.";
-  } else if (label === "20") {
-    hint = "20 € en cagnotte. Tu commences à comprendre ton rôle : verse pendant que je te fais attendre, puis reste à disposition.";
-  } else if (label === "50") {
-    hint = "50 € en cagnotte. Je viens de te coûter cher et ta queue aime ça : tu paies sans hésiter, puis tu attends mon prochain ordre.";
-  } else if (label === "100") {
-    hint = "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir et ta queue vient de durcir : verse maintenant, prends ta preuve et remercie-moi comme il faut.";
-  }
+  const hint = isDon
+    ? "Tu choisis le montant — exécution immédiate en cagnotte."
+    : resultLabel + " en cagnotte. Maintenant. Merci Madame.";
 
   return {
     label,
@@ -47,55 +33,33 @@ function findomSegment(value, index) {
 }
 
 window.WHEELS = {
-  "action-verite": {
-    title: "Miss Kenza<br>Action ou vérité",
-    titleClass: "title-findom",
-    infoTitle: "Miss Kenza décide",
-    infoText: "Une action ou une vérité. Zéro excuse.",
-    segments: [
-      { label: "ACTION", color: "#ef6c86", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#b39ddb", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#3a1f5a" },
-      { label: "ACTION", color: "#5c6bc0", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#42a5f5", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION", color: "#ec407a", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#ab47bc", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION", color: "#26a69a", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#7e57c2", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION", color: "#f06292", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#ff7043", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
-      { label: "ACTION", color: "#8d6e63", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
-      { label: "VÉRITÉ", color: "#78909c", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" }
-    ],
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Action ou vérité"
-  },
   punitions: {
-    title: "Miss Kenza<br>Punitions",
-    titleClass: "title-findom",
-    infoTitle: "Roue des punitions Miss Kenza",
-    infoText: "Je lance. Tu encaisses. Pas de discussion, pas de négociation, preuve exigée.",
+    price: "8,00 €",
+    title: "Roue des<br>Punitions",
+    titleClass: "title-punitions",
+    infoTitle: "Roue des punitions",
+    infoText: "8 punitions. Tu tournes, tu obéis. Pas de négociation.",
     segments: [
-      { label: "PINCES", color: "#ffb347", emoji: "📎", hint: "Gage pinces. J'envoie l'ordre exact.", textMode: "arc", textColor: "#111" },
-      { label: "CIRE", color: "#ffe066", emoji: "🕯️", hint: "Gage cire. J'envoie les détails.", textMode: "arc", textColor: "#111" },
-      { label: "BOUCHE", color: "#ffb6b1", emoji: "🩲", hint: "Gage bouche. J'envoie la consigne.", textMode: "arc", textColor: "#111" },
-      { label: "OBJET", color: "#5ecfc3", emoji: "🥕", hint: "Gage objet. J'envoie les détails.", textMode: "arc", textColor: "#111" },
-      { label: "GLAÇONS", color: "#87ceeb", emoji: "🧊", hint: "Gage glaçons. J'envoie l'ordre.", textMode: "arc", textColor: "#111" },
-      { label: "BRUSHAGE", color: "#7dce82", emoji: "🚽", hint: "Gage brosse. J'envoie la consigne.", textMode: "arc", textColor: "#111" },
-      { label: "À QUATRE PATTES", color: "#7b9fd4", emoji: "🐶", hint: "Gage chien. J'envoie la posture exacte.", textMode: "arc", textColor: "#111" },
-      { label: "OFFRANDE", color: "#c8a2e0", emoji: "💶", hint: "Gage offrande. J'envoie le montant.", textMode: "arc", textColor: "#111" }
+      { label: "BOUFFE", color: "#ffb6b1", emoji: "🩲", hint: "Tu manges ce que je décide.", textMode: "arc", textColor: "#111" },
+      { label: "PINCES À LINGES", color: "#ffb347", emoji: "📎", hint: "Pinces là où je te dirai. 10 min minimum.", textMode: "arc", textColor: "#111" },
+      { label: "CIRE", color: "#ffe066", emoji: "🕯️", hint: "Cire chaude sur la zone imposée.", textMode: "arc", textColor: "#111" },
+      { label: "BROSSE À CHIOTTES", color: "#7dce82", emoji: "🚽", hint: "Brosse WC sur bite ou cul.", textMode: "arc", textColor: "#111" },
+      { label: "CAROTTE BIEN PLACÉE", color: "#5ecfc3", emoji: "🥕", hint: "Carotte bien enfoncée. Tu tiens.", textMode: "arc", textColor: "#111" },
+      { label: "GLAÇONS", color: "#87ceeb", emoji: "🧊", hint: "Glaçons sur bite, couilles ou trou.", textMode: "arc", textColor: "#111" },
+      { label: "WOUAF-WOUAF", color: "#7b9fd4", emoji: "🐶", hint: "Tu aboies. Gamelle. Chien obéissant.", textMode: "arc", textColor: "#111" },
+      { label: "OFFRANDE 10€", color: "#c8a2e0", emoji: "💶", hint: "10€ en cagnotte. Merci Madame.", textMode: "arc", textColor: "#111" }
     ],
     showEmoji: true,
-    accent: "findom",
+    accent: "punitions",
     theme: "punitions",
     spinLabel: "Tourner la roue"
   },
-  findom: {
-    title: "Miss Kenza<br>Dépouille",
+  depouille: {
+    price: "7,00 €",
+    title: "Roue de la<br>dépouille",
     titleClass: "title-findom",
-    infoTitle: "Roue de la dépouille Miss Kenza",
-    infoText: "Je tourne, tu paies. Ton argent va là où je décide. Pas de recul.",
+    infoTitle: "Roue de la dépouille",
+    infoText: "La roue décide ce que tu me dois. Tu exécutes sans négocier.",
     segments: [5, 10, 15, 50, 100, 20, "Don libre", 10, 15, 5, "Don libre", 50].map(findomSegment),
     showEmoji: false,
     accent: "findom",
@@ -280,25 +244,27 @@ window.WheelEngine = (function () {
       }
     });
 
+    const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    hub.setAttribute("cx", CX);
+    hub.setAttribute("cy", CY);
+    hub.setAttribute("r", "14");
+    hub.setAttribute("fill", "#fff");
+    group.appendChild(hub);
     svgEl.appendChild(group);
   }
 
   function winningIndex(angle, count) {
     const slice = 360 / count;
     const normalized = ((angle % 360) + 360) % 360;
-    const pointerAngle = (360 - normalized) % 360;
-    return Math.floor(pointerAngle / slice) % count;
+    return Math.round(normalized / slice) % count;
   }
 
   function spinToIndex(svgEl, currentRotation, index, count) {
     const slice = 360 / count;
     const extra = 5 + Math.floor(Math.random() * 4);
     const jitter = (Math.random() - 0.5) * (slice * 0.55);
-    const targetAngle = -(index * slice + slice / 2 + jitter);
-    const currentNormalized = ((currentRotation % 360) + 360) % 360;
-    const targetNormalized = ((targetAngle % 360) + 360) % 360;
-    const delta = (targetNormalized - currentNormalized + 360) % 360;
-    const rotation = currentRotation + extra * 360 + delta;
+    const targetAngle = index * slice + jitter;
+    const rotation = currentRotation + extra * 360 + targetAngle - (currentRotation % 360);
     svgEl.style.transform = `rotate(${rotation}deg)`;
     return rotation;
   }

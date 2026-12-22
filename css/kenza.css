@@ -50,7 +50,7 @@ body.kenza-dashboard {
 
 .panel h2:first-child { margin-top: 0; }
 
-.wheel-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wheel-picker { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .pick-btn, .small-btn, .copy-btn, .arm-btn, .reset-btn {
   font-family: inherit;
@@ -65,7 +65,8 @@ body.kenza-dashboard {
 .pick-btn {
   background: #333;
   color: #fff;
-  min-width: 0;
+  flex: 1;
+  min-width: 120px;
 }
 
 .pick-btn.active { background: var(--cta-pink, #ed5a85); }
