@@ -97,14 +97,14 @@ window.WHEELS = {
     infoTitle: "La roulette de Kenza",
     infoText: "8 cases. Des lots… et des pièges. Tu assumes où ça tombe.",
     segments: [
-      { label: "Perdu", color: "#880E4F", hint: "Perdu. Merci pour ton fric.", textMode: "radial", textColor: "#fff" },
-      { label: "Paie mon café", color: "#F06292", hint: "Tu me paies mon café. Maintenant.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre écrit", color: "#7B1FA2", hint: "1 ordre écrit. Tu exécutes.", textMode: "radial", textColor: "#fff" },
-      { label: "1 photo", color: "#EC407A", hint: "1 photo de moi. Tu mates et tu remercies.", textMode: "radial", textColor: "#fff" },
-      { label: "Note ta bite", color: "#C2185B", hint: "Je note ta bite. Envoie.", textMode: "radial", textColor: "#fff" },
-      { label: "Vocal humiliant (1 min)", color: "#FF82BE", hint: "1 min de vocal humiliant.", textMode: "radial", textColor: "#111" },
-      { label: "5 min d'échange écrit", color: "#4A148C", hint: "5 min d'échange écrit avec moi.", textMode: "radial", textColor: "#fff" },
-      { label: "1 vidéo Studio", color: "#E91E63", hint: "1 vidéo Studio au choix parmi ma sélection.", textMode: "radial", textColor: "#fff" }
+      { label: "Perdu", lines: ["PERDU"], color: "#880E4F", hint: "Perdu. Merci pour ton fric.", textMode: "roulette", textColor: "#fff" },
+      { label: "Paie mon café", lines: ["PAIE MON", "CAFÉ"], color: "#F06292", hint: "Tu me paies mon café. Maintenant.", textMode: "roulette", textColor: "#fff" },
+      { label: "1 ordre écrit", lines: ["1 ORDRE", "ÉCRIT"], color: "#7B1FA2", hint: "1 ordre écrit. Tu exécutes.", textMode: "roulette", textColor: "#fff" },
+      { label: "1 photo", lines: ["1 PHOTO"], color: "#EC407A", hint: "1 photo de moi. Tu mates et tu remercies.", textMode: "roulette", textColor: "#fff" },
+      { label: "Note ta bite", lines: ["NOTE TA", "BITE"], color: "#C2185C", hint: "Je note ta bite. Envoie.", textMode: "roulette", textColor: "#fff" },
+      { label: "Vocal humiliant (1 min)", lines: ["VOCAL", "HUMILIANT", "(1 MIN)"], color: "#FF82BE", hint: "1 min de vocal humiliant.", textMode: "roulette", textColor: "#111" },
+      { label: "5 min d'échange écrit", lines: ["5 MIN", "D'ÉCHANGE", "ÉCRIT"], color: "#4A148C", hint: "5 min d'échange écrit avec moi.", textMode: "roulette", textColor: "#fff" },
+      { label: "1 vidéo Studio", lines: ["1 VIDÉO", "STUDIO"], color: "#E91E63", hint: "1 vidéo Studio au choix parmi ma sélection.", textMode: "roulette", textColor: "#fff" }
     ],
     showEmoji: false,
     accent: "findom",
@@ -181,6 +181,29 @@ window.WheelEngine = (function () {
         textPath.setAttribute("text-anchor", "middle");
         textPath.textContent = seg.label;
         text.appendChild(textPath);
+        group.appendChild(text);
+      } else if (seg.textMode === "roulette") {
+        const pos = polar(mid, R * 0.62);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", pos.x);
+        text.setAttribute("y", pos.y);
+        text.setAttribute("fill", seg.textColor);
+        text.setAttribute("font-size", seg.lines.length > 2 ? "12" : "14");
+        text.setAttribute("font-weight", "900");
+        text.setAttribute("font-family", "Montserrat, Arial, sans-serif");
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("dominant-baseline", "middle");
+        text.setAttribute("paint-order", "stroke");
+        text.setAttribute("stroke", seg.textColor === "#111" ? "rgba(255,255,255,.35)" : "rgba(0,0,0,.12)");
+        text.setAttribute("stroke-width", "1");
+        text.setAttribute("transform", `rotate(${mid}, ${pos.x}, ${pos.y})`);
+        seg.lines.forEach((line, lineIndex) => {
+          const lineText = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          lineText.setAttribute("x", pos.x);
+          lineText.setAttribute("dy", lineIndex === 0 ? `${-(seg.lines.length - 1) * 7}` : "15");
+          lineText.textContent = line;
+          text.appendChild(lineText);
+        });
         group.appendChild(text);
       } else if (seg.textMode === "number") {
         const pos = polar(mid, R * 0.72);
