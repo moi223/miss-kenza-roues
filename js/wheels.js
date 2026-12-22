@@ -18,9 +18,23 @@ function findomSegment(value, index) {
   const isDon = value === "Don libre";
   const label = String(value);
   const resultLabel = isDon ? "Don libre" : label + " €";
-  const hint = isDon
-    ? "Tu choisis le montant — exécution immédiate en cagnotte."
-    : resultLabel + " en cagnotte. Maintenant. Merci Madame.";
+  let hint;
+
+  if (isDon) {
+    hint = "Tu choisis ton montant toi-même, sale tirelire chaude. Prends celui que tu peux assumer, paie maintenant et garde ton caleçon serré.";
+  } else if (label === "5") {
+    hint = "5 € en cagnotte. Petite somme, petite preuve : tu paies avec la queue dure, puis tu me remercies comme mon petit chien.";
+  } else if (label === "10") {
+    hint = "10 € en cagnotte. Tu aimes sentir ton portefeuille se vider pendant que je te fais bander : paie vite et reste à genoux.";
+  } else if (label === "15") {
+    hint = "15 € en cagnotte. Tu as osé tirer ce montant avec ta queue en feu : paie vite, sans négocier, puis remercie-moi bien.";
+  } else if (label === "20") {
+    hint = "20 € en cagnotte. Tu commences à comprendre ton rôle : verse pendant que je te fais attendre, puis reste à disposition.";
+  } else if (label === "50") {
+    hint = "50 € en cagnotte. Je viens de te coûter cher et ta queue aime ça : tu paies sans hésiter, puis tu attends mon prochain ordre.";
+  } else if (label === "100") {
+    hint = "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir et ta queue vient de durcir : verse maintenant, prends ta preuve et remercie-moi comme il faut.";
+  }
 
   return {
     label,
@@ -33,92 +47,49 @@ function findomSegment(value, index) {
 }
 
 window.WHEELS = {
-  punitions: {
-    price: "8,00 €",
-    title: "Roue des<br>Punitions",
-    titleClass: "title-punitions",
-    infoTitle: "Roue des punitions",
-    infoText: "8 punitions. Tu tournes, tu obéis. Pas de négociation.",
+  "action-verite": {
+    title: "Miss Kenza<br>Action ou vérité",
+    titleClass: "title-findom",
+    infoTitle: "Miss Kenza décide",
+    infoText: "Une action ou une vérité. Zéro excuse.",
     segments: [
-      { label: "BOUFFE", color: "#ffb6b1", emoji: "🩲", hint: "Tu manges ce que je décide.", textMode: "arc", textColor: "#111" },
-      { label: "PINCES À LINGES", color: "#ffb347", emoji: "📎", hint: "Pinces là où je te dirai. 10 min minimum.", textMode: "arc", textColor: "#111" },
-      { label: "CIRE", color: "#ffe066", emoji: "🕯️", hint: "Cire chaude sur la zone imposée.", textMode: "arc", textColor: "#111" },
-      { label: "BROSSE À CHIOTTES", color: "#7dce82", emoji: "🚽", hint: "Brosse WC sur bite ou cul.", textMode: "arc", textColor: "#111" },
-      { label: "CAROTTE BIEN PLACÉE", color: "#5ecfc3", emoji: "🥕", hint: "Carotte bien enfoncée. Tu tiens.", textMode: "arc", textColor: "#111" },
-      { label: "GLAÇONS", color: "#87ceeb", emoji: "🧊", hint: "Glaçons sur bite, couilles ou trou.", textMode: "arc", textColor: "#111" },
-      { label: "WOUAF-WOUAF", color: "#7b9fd4", emoji: "🐶", hint: "Tu aboies. Gamelle. Chien obéissant.", textMode: "arc", textColor: "#111" },
-      { label: "OFFRANDE 10€", color: "#c8a2e0", emoji: "💶", hint: "10€ en cagnotte. Merci Madame.", textMode: "arc", textColor: "#111" }
+      { label: "ACTION", color: "#ef6c86", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#b39ddb", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#3a1f5a" },
+      { label: "ACTION", color: "#5c6bc0", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#42a5f5", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#ec407a", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#ab47bc", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#26a69a", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#7e57c2", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#f06292", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#ff7043", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" },
+      { label: "ACTION", color: "#8d6e63", hint: "Action. J'envoie l'ordre.", textMode: "radial", textColor: "#fff" },
+      { label: "VÉRITÉ", color: "#78909c", hint: "Vérité. J'envoie les questions.", textMode: "radial", textColor: "#fff" }
+    ],
+    showEmoji: false,
+    accent: "findom",
+    theme: "findom",
+    spinLabel: "Action ou vérité"
+  },
+  punitions: {
+    title: "Miss Kenza<br>Punitions",
+    titleClass: "title-findom",
+    infoTitle: "Roue des punitions Miss Kenza",
+    infoText: "Je lance. Tu encaisses. Pas de discussion, pas de négociation, preuve exigée.",
+    segments: [
+      { label: "PINCES", color: "#ffb347", emoji: "📎", hint: "Gage pinces. J'envoie l'ordre exact.", textMode: "arc", textColor: "#111" },
+      { label: "CIRE", color: "#ffe066", emoji: "🕯️", hint: "Gage cire. J'envoie les détails.", textMode: "arc", textColor: "#111" },
+      { label: "BOUCHE", color: "#ffb6b1", emoji: "🩲", hint: "Gage bouche. J'envoie la consigne.", textMode: "arc", textColor: "#111" },
+      { label: "OBJET", color: "#5ecfc3", emoji: "🥕", hint: "Gage objet. J'envoie les détails.", textMode: "arc", textColor: "#111" },
+      { label: "GLAÇONS", color: "#87ceeb", emoji: "🧊", hint: "Gage glaçons. J'envoie l'ordre.", textMode: "arc", textColor: "#111" },
+      { label: "BRUSHAGE", color: "#7dce82", emoji: "🚽", hint: "Gage brosse. J'envoie la consigne.", textMode: "arc", textColor: "#111" },
+      { label: "À QUATRE PATTES", color: "#7b9fd4", emoji: "🐶", hint: "Gage chien. J'envoie la posture exacte.", textMode: "arc", textColor: "#111" },
+      { label: "OFFRANDE", color: "#c8a2e0", emoji: "💶", hint: "Gage offrande. J'envoie le montant.", textMode: "arc", textColor: "#111" }
     ],
     showEmoji: true,
-    accent: "punitions",
+    accent: "findom",
     theme: "punitions",
     spinLabel: "Tourner la roue"
-  },
-  depouille: {
-    price: "7,00 €",
-    title: "Roue de la<br>dépouille",
-    titleClass: "title-findom",
-    infoTitle: "Roue de la dépouille",
-    infoText: "La roue décide ce que tu me dois. Tu exécutes sans négocier.",
-    segments: [5, 10, 15, 50, 100, 20, "Don libre", 10, 15, 5, "Don libre", 50].map(findomSegment),
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Tourner la roue",
-    resultEmoji: "🎡"
-  },
-  moneyslave: {
-    price: "7,00 €",
-    title: "Roue<br>moneyslave",
-    titleClass: "title-findom",
-    infoTitle: "Roue moneyslave",
-    infoText: "La roue décide combien tu te fais dépouiller. Exécution immédiate.",
-    segments: [5, 10, 15, 5, 10, 15, 5, 10, 15, 5, 10, 15].map(findomSegment),
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Tourner la roue",
-    resultEmoji: "💵"
-  },
-  "moneyslave-hard": {
-    price: "7,00 €",
-    title: "Roue moneyslave<br>hard",
-    titleClass: "title-findom",
-    infoTitle: "Roue moneyslave hard",
-    infoText: "Montants hauts. Pour les pigeons qui assument. Pas de pitié.",
-    segments: [50, 150, 100, 50, 100, 150, 100, 50, 150, 50, 100, 50].map(findomSegment),
-    showEmoji: false,
-    accent: "findom",
-    theme: "findom",
-    spinLabel: "Tourner la roue",
-    resultEmoji: "💰"
-  },
-  soumis: {
-    price: "7,00 €",
-    title: "La roue Du Soumis",
-    titleClass: "title-soumis",
-    infoTitle: "La roue du soumis",
-    infoText: "14 cases. Ordres, snaps, cagnotte. Tu obéis au tirage.",
-    segments: [
-      { label: "1 photo fuck de moi", color: "#e53935", hint: "Photo qui te domine. Tu obéis.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre vocal sur snap", color: "#8e24aa", hint: "Vocal snap. Exécution immédiate.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre écrit sur snap", color: "#1a237e", hint: "Ordre écrit snap. Pas de ghost.", textMode: "radial", textColor: "#fff" },
-      { label: "Snap à 4 pattes chien", color: "#3949ab", hint: "À quatre pattes. Maintenant.", textMode: "radial", textColor: "#fff" },
-      { label: "15 € dans ma cagnotte", color: "#43a047", hint: "15€ cagnotte. Merci Madame.", textMode: "radial", textColor: "#fff" },
-      { label: "5 € dans ma cagnotte", color: "#fb8c00", hint: "5€ cagnotte. Tu paies.", textMode: "radial", textColor: "#fff" },
-      { label: "Assume ta taxe du soumis", color: "#d32f2f", hint: "Taxe du soumis. Sans négocier.", textMode: "radial", textColor: "#fff" },
-      { label: "1 photo fuck de moi", color: "#ec407a", hint: "Photo. Tu supplies.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre vocal sur snap", color: "#7b1fa2", hint: "Vocal snap.", textMode: "radial", textColor: "#fff" },
-      { label: "1 ordre écrit sur snap", color: "#283593", hint: "Ordre écrit snap.", textMode: "radial", textColor: "#fff" },
-      { label: "Snap à 4 pattes chien", color: "#5c6bc0", hint: "Quatre pattes. Chien.", textMode: "radial", textColor: "#fff" },
-      { label: "15 € dans ma cagnotte", color: "#26a69a", hint: "15€ cagnotte.", textMode: "radial", textColor: "#fff" },
-      { label: "5 € dans ma cagnotte", color: "#66bb6a", hint: "5€ cagnotte.", textMode: "radial", textColor: "#fff" },
-      { label: "Assume ta taxe du soumis", color: "#ff9800", hint: "Taxe du soumis.", textMode: "radial", textColor: "#fff" }
-    ],
-    showEmoji: false,
-    accent: "soumis",
-    theme: "soumis",
-    spinLabel: "Je commande !"
   },
   roulette: {
     price: "6,92 €",
@@ -141,7 +112,19 @@ window.WHEELS = {
     theme: "findom",
     spinLabel: "Tourner la roue",
     resultEmoji: "🎰"
-  }
+  },
+  findom: {
+    title: "Miss Kenza<br>Dépouille",
+    titleClass: "title-findom",
+    infoTitle: "Roue de la dépouille Miss Kenza",
+    infoText: "Je tourne, tu paies. Ton argent va là où je décide. Pas de recul.",
+    segments: [5, 10, 15, 50, 100, 20, "Don libre", 10, 15, 5, "Don libre", 50].map(findomSegment),
+    showEmoji: false,
+    accent: "findom",
+    theme: "findom",
+    spinLabel: "Tourner la roue",
+    resultEmoji: "🎡"
+  },
 };
 
 window.WheelEngine = (function () {
@@ -244,27 +227,25 @@ window.WheelEngine = (function () {
       }
     });
 
-    const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    hub.setAttribute("cx", CX);
-    hub.setAttribute("cy", CY);
-    hub.setAttribute("r", "14");
-    hub.setAttribute("fill", "#fff");
-    group.appendChild(hub);
     svgEl.appendChild(group);
   }
 
   function winningIndex(angle, count) {
     const slice = 360 / count;
     const normalized = ((angle % 360) + 360) % 360;
-    return Math.round(normalized / slice) % count;
+    const pointerAngle = (360 - normalized) % 360;
+    return Math.floor(pointerAngle / slice) % count;
   }
 
   function spinToIndex(svgEl, currentRotation, index, count) {
     const slice = 360 / count;
     const extra = 5 + Math.floor(Math.random() * 4);
     const jitter = (Math.random() - 0.5) * (slice * 0.55);
-    const targetAngle = index * slice + jitter;
-    const rotation = currentRotation + extra * 360 + targetAngle - (currentRotation % 360);
+    const targetAngle = -(index * slice + slice / 2 + jitter);
+    const currentNormalized = ((currentRotation % 360) + 360) % 360;
+    const targetNormalized = ((targetAngle % 360) + 360) % 360;
+    const delta = (targetNormalized - currentNormalized + 360) % 360;
+    const rotation = currentRotation + extra * 360 + delta;
     svgEl.style.transform = `rotate(${rotation}deg)`;
     return rotation;
   }

@@ -21,7 +21,6 @@
         <div class="wheel-wrap">
           <svg class="wheel-svg" id="wheel-svg" viewBox="0 0 400 400"></svg>
         </div>
-        <div class="price-badge" id="priceBadge">—</div>
       </div>
     </section>
 
@@ -48,11 +47,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js"></script>
+  <script src="js/wheels.js?v=yesterday-roues-roulette"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
-    const wheelId = params.get("roue") || params.get("wheel") || "punitions";
+    const wheelId = params.get("roue") || params.get("wheel") || "action-verite";
     const subMode = params.get("mode") === "soumis" || !!roomId;
     const config = WHEELS[wheelId] || WHEELS.punitions;
 
@@ -69,9 +68,6 @@
 
     document.body.className = "theme-" + config.theme;
     document.getElementById("ctaBar").className = "cta-bar " + config.accent;
-    document.getElementById("priceBadge").textContent = config.price;
-    document.getElementById("priceBadge").classList.toggle("soumis-price", config.accent === "soumis");
-    document.getElementById("priceBadge").classList.toggle("findom-price", config.accent === "findom");
     document.querySelector(".result-close").classList.toggle("soumis", config.accent === "soumis");
     document.querySelector(".result-close").classList.toggle("findom", config.accent === "findom");
 
@@ -94,7 +90,24 @@
       document.getElementById("resultEmoji").textContent = emoji;
       document.getElementById("resultEmoji").style.display = emoji ? "block" : "none";
       document.getElementById("resultLabel").textContent = seg.resultLabel || seg.label;
-      document.getElementById("resultHint").textContent = seg.hint || "";
+      let hint = seg.hint || "";
+      if (wheelId === "findom") {
+        if (seg.resultLabel === "Don libre" || seg.label === "Don libre") {
+          hint = "Tu choisis ton montant toi-même. Prends celui que tu peux assumer, mais paie avant que je change d'avis.";
+        } else {
+          const amount = parseInt(String(seg.resultLabel || seg.label), 10);
+          const findomHints = {
+            5: "5 € en cagnotte. Petite somme, petite preuve : tu paies avec la queue dure, puis tu me remercies comme mon petit chien.",
+            10: "10 € en cagnotte. Tu aimes sentir ton portefeuille se vider pendant que je te fais bander : paie vite et reste à genoux.",
+            15: "15 € en cagnotte. Tu as osé tirer ce montant avec ta queue en feu : paie vite, sans négocier, puis remercie-moi bien.",
+            20: "20 € en cagnotte. Tu commences à comprendre ton rôle : verse pendant que je te fais attendre, puis reste à disposition.",
+            50: "50 € en cagnotte. Je viens de te coûter cher et ta queue aime ça : tu paies sans hésiter, puis tu attends mon prochain ordre.",
+            100: "100 € en cagnotte. Gros lot. Ton portefeuille vient de me choisir et ta queue vient de durcir : verse maintenant, prends ta preuve et remercie-moi comme il faut."
+          };
+          hint = findomHints[amount] || hint;
+        }
+      }
+      document.getElementById("resultHint").textContent = hint;
       overlay.classList.add("show");
     }
 
@@ -145,10 +158,12 @@
       rotation = result.rotation;
 
       setTimeout(async () => {
-        showResult(result.segment);
+        const wonIndex = WheelEngine.winningIndex(result.rotation, config.segments.length);
+        const wonSegment = config.segments[wonIndex];
+        showResult(wonSegment);
         if (roomId && RoomSync.isReady()) {
-          const seg = { ...result.segment, emoji: result.segment.emoji || config.resultEmoji || "" };
-          await RoomSync.publishSpin(wheelId, seg, result.index);
+          const seg = { ...wonSegment, emoji: wonSegment.emoji || config.resultEmoji || "" };
+          await RoomSync.publishSpin(wheelId, seg, wonIndex);
         }
         spinning = false;
         updateArmedState(false);
