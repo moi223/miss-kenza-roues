@@ -25,9 +25,12 @@
     <section class="panel">
       <h2>1 · Choisir la roue</h2>
       <div class="wheel-picker">
-        <button type="button" class="pick-btn active" data-wheel="action-verite">Action ou vérité</button>
-        <button type="button" class="pick-btn" data-wheel="findom">Findom</button>
-        <button type="button" class="pick-btn" data-wheel="punitions">Punitions</button>
+        <button type="button" class="pick-btn active" data-wheel="punitions">Punitions · 8€</button>
+        <button type="button" class="pick-btn" data-wheel="soumis">Du soumis · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="depouille">Dépouille · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="moneyslave">Moneyslave · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="moneyslave-hard">MS hard · 7€</button>
+        <button type="button" class="pick-btn" data-wheel="roulette">Roulette · 6,92€</button>
       </div>
 
       <h2>2 · Salon (room)</h2>
@@ -79,7 +82,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/site-config.js"></script>
-  <script src="js/wheels.js?v=10d5dac-findom"></script>
+  <script src="js/wheels.js?v=roulette-kenza-v1"></script>
   <script>
     let wheelId = "action-verite";
     let roomId = AppUtils.getParam("room") || RoomSync.generateRoomId();

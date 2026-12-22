@@ -47,7 +47,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/wheels.js?v=sexfindom-v1"></script>
+  <script src="js/wheels.js?v=roulette-kenza-v1"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const roomId = params.get("room");
@@ -70,6 +70,7 @@
     document.getElementById("ctaBar").className = "cta-bar " + config.accent;
     document.querySelector(".result-close").classList.toggle("soumis", config.accent === "soumis");
     document.querySelector(".result-close").classList.toggle("findom", config.accent === "findom");
+    document.querySelector(".result-close").classList.toggle("roulette", config.accent === "roulette");
 
     const titleEl = document.getElementById("pageTitle");
     titleEl.className = config.titleClass || "title-punitions";

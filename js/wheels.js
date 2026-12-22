@@ -103,6 +103,81 @@ window.WHEELS = {
     spinLabel: "Tourner la roue",
     resultEmoji: "🎡"
   },
+  moneyslave: {
+    price: "7,00 €",
+    title: "Roue<br>moneyslave",
+    titleClass: "title-findom",
+    infoTitle: "Roue moneyslave",
+    infoText: "La roue décide combien tu te fais dépouiller. Exécution immédiate.",
+    segments: [5, 10, 15, 5, 10, 15, 5, 10, 15, 5, 10, 15].map(findomSegment),
+    showEmoji: false,
+    accent: "findom",
+    theme: "findom",
+    spinLabel: "Tourner la roue",
+    resultEmoji: "💵"
+  },
+  "moneyslave-hard": {
+    price: "7,00 €",
+    title: "Roue moneyslave<br>hard",
+    titleClass: "title-findom",
+    infoTitle: "Roue moneyslave hard",
+    infoText: "Montants hauts. Pour les pigeons qui assument. Pas de pitié.",
+    segments: [50, 150, 100, 50, 100, 150, 100, 50, 150, 50, 100, 50].map(findomSegment),
+    showEmoji: false,
+    accent: "findom",
+    theme: "findom",
+    spinLabel: "Tourner la roue",
+    resultEmoji: "💰"
+  },
+  soumis: {
+    price: "7,00 €",
+    title: "La roue Du Soumis",
+    titleClass: "title-soumis",
+    infoTitle: "La roue du soumis",
+    infoText: "14 cases. Ordres, snaps, cagnotte. Tu obéis au tirage.",
+    segments: [
+      { label: "1 photo fuck de moi", color: "#e53935", hint: "Photo qui te domine. Tu obéis.", textMode: "radial", textColor: "#fff" },
+      { label: "1 ordre vocal sur snap", color: "#8e24aa", hint: "Vocal snap. Exécution immédiate.", textMode: "radial", textColor: "#fff" },
+      { label: "1 ordre écrit sur snap", color: "#1a237e", hint: "Ordre écrit snap. Pas de ghost.", textMode: "radial", textColor: "#fff" },
+      { label: "Snap à 4 pattes chien", color: "#3949ab", hint: "À quatre pattes. Maintenant.", textMode: "radial", textColor: "#fff" },
+      { label: "15 € dans ma cagnotte", color: "#43a047", hint: "15€ cagnotte. Merci Madame.", textMode: "radial", textColor: "#fff" },
+      { label: "5 € dans ma cagnotte", color: "#fb8c00", hint: "5€ cagnotte. Tu paies.", textMode: "radial", textColor: "#fff" },
+      { label: "Assume ta taxe du soumis", color: "#d32f2f", hint: "Taxe du soumis. Sans négocier.", textMode: "radial", textColor: "#fff" },
+      { label: "1 photo fuck de moi", color: "#ec407a", hint: "Photo. Tu supplies.", textMode: "radial", textColor: "#fff" },
+      { label: "1 ordre vocal sur snap", color: "#7b1fa2", hint: "Vocal snap.", textMode: "radial", textColor: "#fff" },
+      { label: "1 ordre écrit sur snap", color: "#283593", hint: "Ordre écrit snap.", textMode: "radial", textColor: "#fff" },
+      { label: "Snap à 4 pattes chien", color: "#5c6bc0", hint: "Quatre pattes. Chien.", textMode: "radial", textColor: "#fff" },
+      { label: "15 € dans ma cagnotte", color: "#26a69a", hint: "15€ cagnotte.", textMode: "radial", textColor: "#fff" },
+      { label: "5 € dans ma cagnotte", color: "#66bb6a", hint: "5€ cagnotte.", textMode: "radial", textColor: "#fff" },
+      { label: "Assume ta taxe du soumis", color: "#ff9800", hint: "Taxe du soumis.", textMode: "radial", textColor: "#fff" }
+    ],
+    showEmoji: false,
+    accent: "soumis",
+    theme: "soumis",
+    spinLabel: "Je commande !"
+  },
+  roulette: {
+    price: "6,92 €",
+    title: "La roulette<br>de Kenza",
+    titleClass: "title-findom",
+    infoTitle: "La roulette de Kenza",
+    infoText: "8 cases. Des lots… et des pièges. Tu assumes où ça tombe.",
+    segments: [
+      { label: "Perdu", color: "#880E4F", hint: "Perdu. Merci pour ton fric.", textMode: "radial", textColor: "#fff" },
+      { label: "Paie mon café", color: "#F06292", hint: "Tu me paies mon café. Maintenant.", textMode: "radial", textColor: "#fff" },
+      { label: "1 ordre écrit", color: "#7B1FA2", hint: "1 ordre écrit. Tu exécutes.", textMode: "radial", textColor: "#fff" },
+      { label: "1 photo", color: "#EC407A", hint: "1 photo de moi. Tu mates et tu remercies.", textMode: "radial", textColor: "#fff" },
+      { label: "Note ta bite", color: "#C2185B", hint: "Je note ta bite. Envoie.", textMode: "radial", textColor: "#fff" },
+      { label: "Vocal humiliant (1 min)", color: "#FF82BE", hint: "1 min de vocal humiliant.", textMode: "radial", textColor: "#111" },
+      { label: "5 min d'échange écrit", color: "#4A148C", hint: "5 min d'échange écrit avec moi.", textMode: "radial", textColor: "#fff" },
+      { label: "1 vidéo Studio", color: "#E91E63", hint: "1 vidéo Studio au choix parmi ma sélection.", textMode: "radial", textColor: "#fff" }
+    ],
+    showEmoji: false,
+    accent: "findom",
+    theme: "findom",
+    spinLabel: "Tourner la roue",
+    resultEmoji: "🎰"
+  }
 };
 
 window.WheelEngine = (function () {

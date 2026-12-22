@@ -53,6 +53,11 @@ body.theme-findom {
   color: #fff;
 }
 
+body.theme-roulette {
+  background: #170c1f;
+  color: #fff;
+}
+
 .sync-banner {
   width: 100%;
   text-align: center;
@@ -98,6 +103,17 @@ body.theme-findom {
   text-transform: uppercase;
   color: #fff;
   text-shadow: 2px 2px 8px rgba(0,0,0,.35);
+}
+
+.title-roulette {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: #ff88b4;
+  text-shadow: 2px 2px 8px rgba(0,0,0,.65);
 }
 
 .wheel-zone {
@@ -146,6 +162,7 @@ body.theme-findom {
 .cta-bar.punitions { background: var(--pink); }
 .cta-bar.soumis { background: var(--cta-pink); }
 .cta-bar.findom { background: #C2185B; }
+.cta-bar.roulette { background: #32142f; }
 
 .wait-msg {
   color: #fff;
@@ -230,3 +247,4 @@ body.theme-findom .info {
 
 .result-close.soumis { background: var(--cta-pink); }
 .result-close.findom { background: #C2185B; }
+.result-close.roulette { background: #b82f73; }
