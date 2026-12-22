@@ -92,7 +92,6 @@ window.WHEELS = {
     spinLabel: "Tourner la roue"
   },
   roulette: {
-    price: "6,92 €",
     title: "La roulette<br>de Kenza",
     titleClass: "title-findom",
     infoTitle: "La roulette de Kenza",
